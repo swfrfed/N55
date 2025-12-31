@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом, Рома! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .year {
+            font-size: 120px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffffff, #cccccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .subtitle {
+            font-size: 28px;
+            color: #cccccc;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .name {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 30px 0;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .main-message {
+            font-size: 22px;
+            line-height: 1.8;
+            color: #f0f0f0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .qualities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .quality-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease calc(0.6s + var(--delay)) both;
+        }
+
+        .quality-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .quality-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .quality-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .quality-text {
+            font-size: 16px;
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        .wishes {
+            text-align: center;
+            margin: 50px 0;
+            animation: fadeInUp 1s ease 1.2s both;
+        }
+
+        .wishes h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+
+        .wish-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .wish-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid #ffffff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 18px;
+            color: #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .wish-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(10px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            animation: fadeInUp 1s ease 1.5s both;
+        }
+
+        .signature {
+            font-size: 28px;
+            font-style: italic;
+            color: #cccccc;
+            margin-top: 20px;
+        }
+
+        .firework {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @media (max-width: 768px) {
+            .year {
+                font-size: 80px;
+            }
+            .card {
+                padding: 30px 20px;
+            }
+            .main-message {
+                font-size: 18px;
+            }
+            .qualities {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="year">2026</div>
+            <div class="subtitle">С Новым Годом!</div>
+            <div class="name">Рома! 🎊</div>
+        </div>
+
+        <div class="card">
+            <div class="main-message">
+                Бро, ты для меня самый лучший! Ты единственный, который будет поддерживать меня, кидать весёлые видео, и вообще ты душа компании. Мне кайф с тобой общаться, ты всегда рад помочь. Спасибо тебе за всё! 🙏
+            </div>
+
+            <div class="qualities">
+                <div class="quality-card" style="--delay: 0s">
+                    <div class="quality-icon">⭐</div>
+                    <div class="quality-title">Лучший друг</div>
+                    <div class="quality-text">Всегда рядом, когда нужно</div>
+                </div>
+                <div class="quality-card" style="--delay: 0.1s">
+                    <div class="quality-icon">😂</div>
+                    <div class="quality-title">Душа компании</div>
+                    <div class="quality-text">С тобой всегда весело</div>
+                </div>
+                <div class="quality-card" style="--delay: 0.2s">
+                    <div class="quality-icon">🤝</div>
+                    <div class="quality-title">Надёжный</div>
+                    <div class="quality-text">Всегда готов помочь</div>
+                </div>
+                <div class="quality-card" style="--delay: 0.3s">
+                    <div class="quality-icon">💪</div>
+                    <div class="quality-title">Поддержка</div>
+                    <div class="quality-text">Лучший товарищ на свете</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wishes">
+            <h2>Желаю тебе в новом году:</h2>
+            <div class="wish-list">
+                <div class="wish-item">🎯 Достичь всех своих целей и даже больше</div>
+                <div class="wish-item">💰 Финансового благополучия и стабильности</div>
+                <div class="wish-item">❤️ Крепкого здоровья и искренней любви</div>
+                <div class="wish-item">🚀 Новых возможностей и ярких приключений</div>
+                <div class="wish-item">😄 Море позитива и незабываемых моментов</div>
+                <div class="wish-item">🎊 Чтобы все мечты сбывались легко</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="signature">
+                Твой друг навсегда! 🤜🤛
+            </div>
+        </div>
+    </div>
+
+    <script>
+      
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+
+        document.addEventListener('click', (e) => {
+            for (let i = 0; i < 30; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = e.clientX + 'px';
+                firework.style.top = e.clientY + 'px';
+                document.body.appendChild(firework);
+
+                const angle = (Math.PI * 2 * i) / 30;
+                const velocity = 2 + Math.random() * 3;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+
+                let x = 0, y = 0;
+                const animate = () => {
+                    x += vx;
+                    y += vy;
+                    firework.style.transform = `translate(${x}px, ${y}px)`;
+                    firework.style.opacity = 1 - (Math.abs(x) + Math.abs(y)) / 200;
+
+                    if (firework.style.opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        firework.remove();
+                    }
+                };
+                animate();
+            }
+        });
+
+        setInterval(() => {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            const event = new MouseEvent('click', {
+                clientX: x,
+                clientY: y
+            });
+            document.dispatchEvent(event);
+        }, 3000);
+    </script>
+</body>
+</html>
